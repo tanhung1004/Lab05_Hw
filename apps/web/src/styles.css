@@ -100,6 +100,10 @@ button:focus-visible, select:focus-visible, a:focus-visible, video:focus-visible
 .appeal-draft-card p { margin: 10px 0 0; color: #d5deec; line-height: 1.5; overflow-wrap: anywhere; }
 .appeal-draft-card p span, .appeal-draft-card small { color: var(--muted); }
 .appeal-draft-card small { display: block; margin-top: 12px; }
+.appeal-audit-panel { position: fixed; z-index: 6; right: 18px; bottom: 18px; width: min(390px, calc(100vw - 36px)); padding: 14px 16px; border: 1px solid rgba(130, 155, 190, .3); border-radius: 14px; color: #dce7f7; background: rgba(9, 17, 27, .96); box-shadow: 0 14px 44px rgba(0, 0, 0, .35); font-size: .8rem; }
+.appeal-audit-panel summary { color: var(--mint); font-weight: 700; cursor: pointer; }
+.appeal-audit-panel ul { display: grid; gap: 7px; max-height: 160px; overflow: auto; padding-left: 18px; }
+.appeal-audit-panel time, .appeal-audit-panel small { color: var(--muted); }
 @keyframes telemetry-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 @media (max-width: 720px) {

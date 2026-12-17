@@ -6,6 +6,7 @@ import './styles.css';
 
 type PlayerFilter = PlayerTag | 'All';
 type ReelResponse = { reels: Reel[] };
+type AppealAuditEvent = { at: string; outcome: 'input-rejected' | 'consent-error' | 'cancelled' | 'saved'; reelId?: string };
 
 const voterFallbackId = crypto.randomUUID();
 
@@ -33,6 +34,7 @@ function App() {
   const [feedError, setFeedError] = useState('');
   const [actionError, setActionError] = useState('');
   const [appealDraft, setAppealDraft] = useState<AppealDraftInput | null>(null);
+  const [appealAudit, setAppealAudit] = useState<AppealAuditEvent[]>([]);
   const feedRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef(new Map<string, HTMLVideoElement>());
 
@@ -40,7 +42,9 @@ function App() {
     const controller = new AbortController();
     void Promise.all([
       registerReadOnlyTools(controller.signal),
-      registerCommunityAppealTool(controller.signal, setAppealDraft),
+      registerCommunityAppealTool(controller.signal, setAppealDraft, (event) => {
+        setAppealAudit((events) => [event, ...events].slice(0, 20));
+      }),
     ]).catch(() => {
       // A browser without the experimental WebMCP API keeps the human UI fully usable.
     });
@@ -177,6 +181,20 @@ function App() {
           <p>{appealDraft.message}</p>
           <small>Draft only · not submitted · user-provided text</small>
         </aside>
+      )}
+      {appealAudit.length > 0 && (
+        <details className="appeal-audit-panel">
+          <summary>Appeal write audit ({appealAudit.length})</summary>
+          <ul>
+            {appealAudit.map((event, index) => (
+              <li key={`${event.at}-${index}`}>
+                <time dateTime={event.at}>{new Date(event.at).toLocaleTimeString()}</time>
+                {' · '}{event.outcome}{event.reelId ? ` · reel ${event.reelId}` : ''}
+              </li>
+            ))}
+          </ul>
+          <small>Audit contains status and reel ID only; draft text is not logged.</small>
+        </details>
       )}
 
       <div className="feed" id="top" ref={feedRef} aria-label="Evidence reels">

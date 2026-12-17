@@ -132,6 +132,7 @@ export async function registerReadOnlyTools(signal: AbortSignal): Promise<void> 
 export async function registerCommunityAppealTool(
   signal: AbortSignal,
   saveDraft: (draft: AppealDraftInput) => void,
+  recordAudit: (event: { at: string; outcome: 'input-rejected' | 'consent-error' | 'cancelled' | 'saved'; reelId?: string }) => void,
 ): Promise<void> {
   const modelContext = getModelContext();
   if (!modelContext?.registerTool) return;
@@ -142,23 +143,37 @@ export async function registerCommunityAppealTool(
     inputSchema: zodInputSchema(appealDraftSchema),
     annotations: { readOnlyHint: false },
     execute: async (input, client) => {
-      const parsed = appealDraftSchema.parse(input);
+      const parsedResult = appealDraftSchema.safeParse(input);
+      if (!parsedResult.success) {
+        recordAudit({ at: new Date().toISOString(), outcome: 'input-rejected' });
+        throw new Error('The appeal draft input is invalid.');
+      }
+      const parsed = parsedResult.data;
       const cleanedDraft = {
         reelId: parsed.reelId.trim(),
         message: sanitizeUntrustedText(parsed.message),
       };
+      const auditBase = { at: new Date().toISOString(), reelId: cleanedDraft.reelId };
       const requestConfirmation = async () => window.confirm(
         `Save this appeal draft for reel ${cleanedDraft.reelId}?\n\n${cleanedDraft.message}`,
       );
-      const approved = client?.requestUserInteraction
-        ? await client.requestUserInteraction(requestConfirmation)
-        : await requestConfirmation();
+      let approved: unknown;
+      try {
+        approved = client?.requestUserInteraction
+          ? await client.requestUserInteraction(requestConfirmation)
+          : await requestConfirmation();
+      } catch {
+        recordAudit({ ...auditBase, outcome: 'consent-error' });
+        throw new Error('User confirmation could not be completed; the draft was not saved.');
+      }
 
       if (approved !== true) {
+        recordAudit({ ...auditBase, outcome: 'cancelled' });
         return appealDraftOutputSchema.parse({ status: 'cancelled', draft: null });
       }
 
       saveDraft(cleanedDraft);
+      recordAudit({ ...auditBase, outcome: 'saved' });
       return appealDraftOutputSchema.parse({ status: 'draft-saved', draft: cleanedDraft });
     },
   };

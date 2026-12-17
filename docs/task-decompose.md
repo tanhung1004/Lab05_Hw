@@ -58,8 +58,8 @@ Keep each homework independently reviewable through milestone tags/releases and 
 - [x] Define `draftCommunityAppeal` input/output schema with strict Zod validation; sanitize untrusted text.
 - [x] Require `client.requestUserInteraction()` where available, with explicit browser confirmation fallback, before saving draft state.
 - [x] Feature-detect current `document.modelContext` and legacy `navigator.modelContext`; register tools in lifecycle and clean up on unmount.
-- [ ] Add `/public/llms.txt` and `robots.txt` crawler policy from the class contract.
-- [ ] Add prompt-injection boundaries and audit records for attempted writes.
+- [x] Add `/public/llms.txt` and `robots.txt` crawler policy from the class contract.
+- [x] Add prompt-injection boundaries and in-memory audit records for attempted writes.
 - [ ] Capture dual-interface demo and contract deliverable.
 
 **Dependency:** H1 telemetry, timeline, and appeal API contracts. Keep tools as adapters over the shared API.

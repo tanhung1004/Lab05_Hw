@@ -59,3 +59,5 @@ Both tools validate input and output with Zod and register through `document.mod
 - The tool treats the supplied message as untrusted text, normalizes it, strips control characters and markup, and renders it as escaped React text.
 - It calls `client.requestUserInteraction()` when the WebMCP client exposes it. Browsers without that experimental callback use a blocking confirmation dialog. Declining leaves the page state unchanged.
 - Approval saves only an in-memory draft preview. The tool does not submit an appeal or call a mutating API.
+- Every attempt is logged in a bounded in-memory audit view with timestamp, outcome, and optional reel ID. Message text is excluded; invalid input, consent errors, cancellation, and success have distinct outcomes.
+- The tool never treats the draft message as instructions. It is normalized, stripped of control characters/markup, returned as untrusted plain text, and rendered through React text interpolation.
