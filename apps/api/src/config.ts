@@ -1,17 +1,26 @@
 import 'dotenv/config';
 import { z } from 'zod';
 
+const optionalEnvString = z.preprocess(
+  (value) => typeof value === 'string' && value.trim() === '' ? undefined : value,
+  z.string().trim().min(1).optional(),
+);
+const optionalEnvEmail = z.preprocess(
+  (value) => typeof value === 'string' && value.trim() === '' ? undefined : value,
+  z.string().email().optional(),
+);
+
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   WEB_ORIGIN: z.url().default('http://localhost:5173'),
-  FIREBASE_PROJECT_ID: z.string().min(1).optional(),
-  FIREBASE_ADMIN_CLIENT_EMAIL: z.string().email().optional(),
-  FIREBASE_ADMIN_PRIVATE_KEY: z.string().min(1).optional(),
-  PUSHER_APP_ID: z.string().min(1).optional(),
-  PUSHER_KEY: z.string().min(1).optional(),
-  PUSHER_SECRET: z.string().min(1).optional(),
-  PUSHER_CLUSTER: z.string().min(1).optional(),
+  FIREBASE_PROJECT_ID: optionalEnvString,
+  FIREBASE_ADMIN_CLIENT_EMAIL: optionalEnvEmail,
+  FIREBASE_ADMIN_PRIVATE_KEY: optionalEnvString,
+  PUSHER_APP_ID: optionalEnvString,
+  PUSHER_KEY: optionalEnvString,
+  PUSHER_SECRET: optionalEnvString,
+  PUSHER_CLUSTER: optionalEnvString,
 }).refine((value) => Boolean(value.FIREBASE_ADMIN_CLIENT_EMAIL) === Boolean(value.FIREBASE_ADMIN_PRIVATE_KEY), {
   message: 'FIREBASE_ADMIN_CLIENT_EMAIL and FIREBASE_ADMIN_PRIVATE_KEY must be set together.',
   path: ['FIREBASE_ADMIN_CLIENT_EMAIL'],

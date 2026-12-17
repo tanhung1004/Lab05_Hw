@@ -1,4 +1,5 @@
-import { model, models, Schema, Types } from 'mongoose';
+import mongoose from 'mongoose';
+import type { Types } from 'mongoose';
 import { chatRoomSchema } from '@appeal-hub/contracts';
 import type { ChatRoom } from '@appeal-hub/contracts';
 
@@ -11,7 +12,7 @@ interface RoomMessageRecord {
   createdAt: Date;
 }
 
-const roomMessageSchema = new Schema<RoomMessageRecord>(
+const roomMessageSchema = new mongoose.Schema<RoomMessageRecord>(
   {
     room: { type: String, enum: chatRoomSchema.options, required: true, index: true },
     uid: { type: String, required: true, index: true },
@@ -23,4 +24,4 @@ const roomMessageSchema = new Schema<RoomMessageRecord>(
 
 roomMessageSchema.index({ room: 1, createdAt: -1 });
 
-export const RoomMessageModel = models.RoomMessage ?? model<RoomMessageRecord>('RoomMessage', roomMessageSchema);
+export const RoomMessageModel = mongoose.models.RoomMessage ?? mongoose.model<RoomMessageRecord>('RoomMessage', roomMessageSchema);

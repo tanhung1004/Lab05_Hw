@@ -1,4 +1,5 @@
-import { model, models, Schema, Types } from 'mongoose';
+import mongoose from 'mongoose';
+import type { Types } from 'mongoose';
 import type { PlayerTag } from '@appeal-hub/contracts';
 
 interface ReelRecord {
@@ -16,7 +17,7 @@ interface ReelRecord {
   endorseCount: number;
 }
 
-const reelSchema = new Schema<ReelRecord>(
+const reelSchema = new mongoose.Schema<ReelRecord>(
   {
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
@@ -37,4 +38,4 @@ const reelSchema = new Schema<ReelRecord>(
   { timestamps: true },
 );
 
-export const ReelModel = models.Reel ?? model<ReelRecord>('Reel', reelSchema);
+export const ReelModel = mongoose.models.Reel ?? mongoose.model<ReelRecord>('Reel', reelSchema);
