@@ -87,6 +87,17 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 **Milestone gate:** deployed authenticated app with two isolated rooms, realtime updates, accessibility evidence, and failure audit.
 
+### H3 free-tier deployment setup
+
+- [x] Select the Render Free service plan in `render.yaml`.
+- [x] Create the Firebase Spark project and web app; configure the local client settings in ignored `apps/web/.env`.
+- [x] Create the MongoDB Atlas Free cluster; keep its URI in ignored `apps/api/.env`.
+- [x] Create the Pusher Channels Sandbox app (free tier).
+- [ ] Enable Google Sign-In after choosing the support contact email shown to users.
+- [ ] Allow Render to connect to Atlas; Render Free has no fixed outbound IP, so this requires a broad Atlas IP allowlist.
+- [ ] Create a Firebase Admin service-account key and store it as a Render secret.
+- [ ] Create the Render service and complete live verification without selecting paid resources.
+
 ## Suggested order
 
 1. Finish W0 contracts and agree the data/API shapes.
