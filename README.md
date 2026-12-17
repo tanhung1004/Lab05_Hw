@@ -11,10 +11,16 @@ Starter workspace for the three S3T Lab 5 assignments. The screenshots show a sh
 
 ## Getting started
 
-1. Install Node.js 20+ and MongoDB (local or hosted).
-2. Copy `apps/api/.env.example` to `apps/api/.env` and fill in local values.
-3. Run `npm install`, then `npm run dev`.
-4. Open the Vite URL printed in the terminal. API health endpoint: `http://localhost:4000/api/health`.
+Install Node.js 20+ and have a MongoDB URI ready (local MongoDB or hosted). In PowerShell:
+
+```powershell
+Copy-Item apps/api/.env.example apps/api/.env
+# Edit apps/api/.env and set MONGODB_URI to your local or hosted MongoDB URI.
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the Vite URL printed in the terminal. API health endpoint: `http://localhost:4000/api/health`. The API validates `PORT`, `MONGODB_URI`, and `WEB_ORIGIN` at startup and reports missing/invalid settings without printing secret values.
 
 Firebase and Pusher are optional in this starter. Add their credentials only to the local ignored `.env`; never commit secrets.
 

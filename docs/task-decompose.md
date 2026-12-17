@@ -19,8 +19,8 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 ### W1 — Shared foundation
 
-- [ ] Configure environment validation and local development instructions.
-- [ ] Establish MongoDB connection and shared error/response format.
+- [x] Configure environment validation and local development instructions.
+- [x] Establish MongoDB connection and shared error/response format.
 - [ ] Define Reel, AppealSignature, and later RoomMessage domain types after contract review.
 - [ ] Establish API versioning, input validation, and logging conventions.
 - [ ] Add seed/demo data that is clearly labeled and does not imply fabricated official evidence.
