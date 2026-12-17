@@ -12,7 +12,9 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 - [ ] Obtain Part 2 slides 30–32 and transcribe required routes, data shapes, tool schemas, and grading checks.
 - [ ] Confirm instructor rules for repository history, demo URLs, and whether later submissions may build on earlier work.
-- [ ] Confirm evidence clip source, official ban timeline source, Firebase project setup, and deployment target.
+- [ ] Confirm verified evidence clip and telemetry sources.
+- [x] Identify and document the official ban timeline source in `docs/case-timeline.md`.
+- [ ] Confirm Firebase project setup and deployment target.
 - [ ] Record API contracts in `docs/contracts.md` before implementing consumers.
 
 **Dependency:** blocks final schema/tool shapes; does not block visual shell or repo setup.
