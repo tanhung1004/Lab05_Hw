@@ -1,0 +1,87 @@
+# Task decomposition and repo decision
+
+## Repository decision
+
+Use **one Git repository and one evolving product codebase**, with three named homework milestones. The screenshots connect the product and capabilities: Homework 2 tools read the evidence telemetry and ban timeline introduced in Homework 1, and its appeal draft plus Homework 3's Community Appeal Hub continue the same workflow.
+
+Keep each homework independently reviewable through milestone tags/releases and its own demo/checklist. Do not split into separate apps or duplicate APIs unless the instructor's submission rules explicitly require separate repositories. The screenshots ask for repo/demo deliverables but do not state that each homework must have a different repo.
+
+## Workstreams
+
+### W0 — Confirm contracts and project conventions
+
+- [ ] Obtain Part 2 slides 30–32 and transcribe required routes, data shapes, tool schemas, and grading checks.
+- [ ] Confirm instructor rules for repository history, demo URLs, and whether later submissions may build on earlier work.
+- [ ] Confirm evidence clip source, official ban timeline source, Firebase project setup, and deployment target.
+- [ ] Record API contracts in `docs/contracts.md` before implementing consumers.
+
+**Dependency:** blocks final schema/tool shapes; does not block visual shell or repo setup.
+
+### W1 — Shared foundation
+
+- [ ] Configure environment validation and local development instructions.
+- [ ] Establish MongoDB connection and shared error/response format.
+- [ ] Define Reel, AppealSignature, and later RoomMessage domain types after contract review.
+- [ ] Establish API versioning, input validation, and logging conventions.
+- [ ] Add seed/demo data that is clearly labeled and does not imply fabricated official evidence.
+
+**Dependency:** W0 contracts for final fields. W1 is reused by all three milestones.
+
+### H1 — Evidence reels and telemetry
+
+- [ ] Create Reel schema and evidence/telemetry API contract.
+- [ ] Create AppealSignature with compound unique index `{ reelId, voterHash }`.
+- [ ] Implement `PATCH /api/v2/reels/:id/endorse` with atomic `$inc`; map duplicate-key `E11000` to HTTP 409.
+- [ ] Build 100dvh vertical scroll-snap feed and active-video selection with IntersectionObserver.
+- [ ] Guard rejected `video.play()` promises and clean up observers/listeners.
+- [ ] Add CSS keyframe telemetry HUD for FPS, vertical recoil, and sync offset.
+- [ ] Add derived player-tag/tournament-stage filters with AbortController; avoid mutating source evidence.
+- [ ] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
+- [ ] Capture H1 demo and code-contract deliverable.
+
+**Milestone gate:** feed, filters, telemetry display, and idempotent endorsement contract are demonstrable.
+
+### H2 — WebMCP evidence and chat copilot
+
+- [ ] Define and implement `queryEvidenceTelemetry` as read-only.
+- [ ] Define and implement `compareBanTimeline` as read-only against the confirmed official timeline/evidence contract.
+- [ ] Define `draftCommunityAppeal` input/output schema with Zod; sanitize untrusted text.
+- [ ] Require `client.requestUserInteraction()` before any state-changing commit; never silently mutate.
+- [ ] Feature-detect `navigator.modelContext`; register tools in lifecycle and unregister on unmount.
+- [ ] Add `/public/llms.txt` and `robots.txt` crawler policy from the class contract.
+- [ ] Add prompt-injection boundaries and audit records for attempted writes.
+- [ ] Capture dual-interface demo and contract deliverable.
+
+**Dependency:** H1 telemetry, timeline, and appeal API contracts. Keep tools as adapters over the shared API.
+
+**Milestone gate:** two read-only tools return validated evidence; the write tool validates input and waits for explicit user consent.
+
+### H3 — Authenticated realtime appeal hub
+
+- [ ] Add Firebase client sign-in and API token verification middleware; invalid/missing token returns 401.
+- [ ] Implement the Community Appeal Hub and tactical room with explicit room scoping.
+- [ ] Persist messages and scope MongoDB Change Streams to relevant room events.
+- [ ] Build a leak-free Pusher subscription hook; meet the stated single-WebSocket behavior across 20+ messages.
+- [ ] Implement responsive drawer/container-query behavior and accessible expanded state.
+- [ ] Meet touch target and contrast criteria; document Lighthouse accessibility result.
+- [ ] Add environment example and confirm `.env` is ignored; never commit credentials.
+- [ ] Deploy, record live URL/repo, and complete `AI_FAILURE_AUDIT.md` with observed failures.
+
+**Dependency:** shared API/data foundation. Reuse H1/H2 appeal and evidence concepts; chat is an added capability.
+
+**Milestone gate:** deployed authenticated app with two isolated rooms, realtime updates, accessibility evidence, and failure audit.
+
+## Suggested order
+
+1. Finish W0 contracts and agree the data/API shapes.
+2. Complete W1 foundation and H1 as the first reviewable milestone.
+3. Build H2 tools against the H1 API; avoid a second implementation of telemetry or appeals.
+4. Add H3 auth and rooms, then deploy and produce the final audit.
+
+## Decisions still open
+
+- Exact WebMCP registration API and tool schemas from the referenced slides.
+- Exact source and format for official ban logs and evidence clips.
+- Whether chat message persistence/realtime uses the same MongoDB deployment and Pusher topology.
+- Deployment provider, Firebase project configuration, and who supplies credentials.
+- Any instructor instruction that overrides the single-repository recommendation.
