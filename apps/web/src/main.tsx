@@ -166,13 +166,13 @@ function App() {
               />
             </div>
             <div className="empty-state-copy">
-              <p className="case-kicker">PUBLIC SOURCE PREVIEW · PUBG ASIA STARS 2026</p>
-              <h1>Day 1 broadcast sample</h1>
-              <p>A short sample from the official Day 1 broadcast, around 2:30:00. This moment shows pre-match aim training; it is not Himass POV, match evidence, or verified telemetry.</p>
+              <p className="case-kicker">HIMASS POV SAMPLE · PGS 7 2026</p>
+              <h1>Survival Stage · 30:00</h1>
+              <p>30-second excerpt from Himass's public PGS 7 Survival Stage POV. This is gameplay UI footage for the reel demo, not PUBG Asia Stars Day 1 evidence or verified telemetry.</p>
               <div className="source-video">
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/zHcU1Y09gmU?start=9000&end=9030&rel=0"
-                  title="30-second pre-match aim training sample from the official PUBG Asia Stars 2026 Day 1 broadcast"
+                  src="https://www.youtube-nocookie.com/embed/a0Inv7JgUSQ?start=1800&end=1830&rel=0"
+                  title="30-second Himass POV sample from PGS 7 Survival Stage"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -180,8 +180,8 @@ function App() {
                 />
               </div>
               <div className="source-footer">
-                <span className="context-note">Official broadcast · sample only · no telemetry claimed</span>
-                <a href="https://www.youtube.com/watch?v=zHcU1Y09gmU&amp;t=9000s" target="_blank" rel="noreferrer">Open source at 2:30:00 ↗</a>
+                <span className="context-note">Himass POV · PGS 7, not the Asia Stars case match</span>
+                <a href="https://www.youtube.com/watch?v=a0Inv7JgUSQ&amp;t=1800s" target="_blank" rel="noreferrer">Open source at 30:00 ↗</a>
               </div>
               <span className="context-note">The news thumbnail above is case context only, not match evidence.</span>
             </div>
