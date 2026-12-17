@@ -159,9 +159,18 @@ function App() {
         {!loading && feedError && <div className="feed-state" role="alert">{feedError}</div>}
         {!loading && !feedError && reels.length === 0 && (
           <div className="feed-state empty-state">
-            <span className="empty-icon" aria-hidden="true">◉</span>
-            <h1>No evidence clips yet</h1>
-            <p>Verified clips will appear here when they are added to the evidence archive.</p>
+            <div className="case-art">
+              <img
+                src="/images/case-thumbnail.jpg"
+                alt="News thumbnail about the PUBG sanctions for Himass and TanVuu; context image, not match footage."
+              />
+            </div>
+            <div className="empty-state-copy">
+              <p className="case-kicker">CASE FILE · PUBG ASIA STARS 2026</p>
+              <h1>Verified match reels are being prepared.</h1>
+              <p>Gameplay clips and telemetry will appear here once verified source footage is added to the archive.</p>
+              <span className="context-note">This news thumbnail is case context only, not evidence footage.</span>
+            </div>
           </div>
         )}
         {!loading && !feedError && reels.map((reel) => (
