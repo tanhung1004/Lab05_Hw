@@ -39,9 +39,9 @@ Keep each homework independently reviewable through milestone tags/releases and 
 - [x] Add CSS keyframe telemetry HUD for FPS, vertical recoil, and sync offset.
 - [x] Add derived player-tag/tournament-stage filters with AbortController; avoid mutating source evidence.
 - [x] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
-- [x] Add the public Himass Day 1 POV as a clearly labeled external source preview.
+- [x] Embed a 30-second public Day 1 broadcast sample, labeled as pre-match training and not case evidence.
 - [x] Record the H1 implementation contract in `docs/contracts.md`.
-- [ ] Capture the H1 demo with a selected evidence segment and verified telemetry values.
+- [ ] Capture the H1 demo with an actual case evidence segment and verified telemetry values.
 
 **Milestone gate:** feed, filters, telemetry display, and idempotent endorsement contract are demonstrable.
 

@@ -166,13 +166,13 @@ function App() {
               />
             </div>
             <div className="empty-state-copy">
-              <p className="case-kicker">CASE FILE · PUBG ASIA STARS 2026</p>
-              <h1>Himass POV · Day 1 source</h1>
-              <p>This is the publicly indexed full player POV archive. It has not been clipped or linked to frame-level telemetry in our reel database.</p>
+              <p className="case-kicker">PUBLIC SOURCE PREVIEW · PUBG ASIA STARS 2026</p>
+              <h1>Day 1 broadcast sample</h1>
+              <p>A short sample from the official Day 1 broadcast, around 2:30:00. This moment shows pre-match aim training; it is not Himass POV, match evidence, or verified telemetry.</p>
               <div className="source-video">
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/rqk9lwhmSm0?rel=0"
-                  title="Himass player POV at PUBG Asia Stars 2026, Day 1"
+                  src="https://www.youtube-nocookie.com/embed/zHcU1Y09gmU?start=9000&end=9030&rel=0"
+                  title="30-second pre-match aim training sample from the official PUBG Asia Stars 2026 Day 1 broadcast"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -180,8 +180,8 @@ function App() {
                 />
               </div>
               <div className="source-footer">
-                <span className="context-note">POV source only · telemetry not published with the clip</span>
-                <a href="https://www.youtube.com/watch?v=rqk9lwhmSm0" target="_blank" rel="noreferrer">Open original on YouTube ↗</a>
+                <span className="context-note">Official broadcast · sample only · no telemetry claimed</span>
+                <a href="https://www.youtube.com/watch?v=zHcU1Y09gmU&amp;t=9000s" target="_blank" rel="noreferrer">Open source at 2:30:00 ↗</a>
               </div>
               <span className="context-note">The news thumbnail above is case context only, not match evidence.</span>
             </div>

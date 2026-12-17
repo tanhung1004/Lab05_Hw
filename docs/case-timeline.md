@@ -12,10 +12,10 @@ This file records only claims supported by official notices or established repor
 
 The sequence above matters: the 20 September notice described an investigation still in progress; the 23 September notice contains the final finding and sanctions. Do not present the earlier update as if it were the final finding.
 
-## Public POV source
+## Public video source
 
-- [Himass POV — PUBG Asia Stars 2026, Day 1](https://www.youtube.com/watch?v=rqk9lwhmSm0) is linked as a player-source archive. The current app embeds this source as an external YouTube player, rather than copying the video file into the repository.
-- The linked VOD is long-form source footage, not a short evidence segment. No timestamp-specific finding or telemetry measurement is asserted by this project.
+- The app embeds a 30-second excerpt starting at 2:30:00 from the [official PUBG Thailand Day 1 broadcast](https://www.youtube.com/watch?v=zHcU1Y09gmU). The inspected frame at that timestamp shows pre-match aim training, not a match POV. This is a UI/demo sample only; it does not establish Himass's actions or any case finding.
+- The previously linked Himass Day 1 POV archive is private and cannot be used as a public embed. No video file is copied into the repository, and no frame-level telemetry measurement is asserted by this project.
 
 ## Data limits
 
