@@ -23,7 +23,7 @@ reelsRouter.get('/', async (req, res) => {
   const reels = await ReelModel.find(filter).sort({ createdAt: -1 }).lean().exec();
   res.json({
     reels: reels.map((reel) => ({
-      id: reel._id.toString(),
+      id: String(reel._id),
       title: reel.title,
       description: reel.description,
       videoUrl: reel.videoUrl,

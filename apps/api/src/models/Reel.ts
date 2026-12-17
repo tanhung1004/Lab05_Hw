@@ -1,7 +1,8 @@
-import { model, models, Schema } from 'mongoose';
+import { model, models, Schema, Types } from 'mongoose';
 import type { PlayerTag } from '@appeal-hub/contracts';
 
 interface ReelRecord {
+  _id: Types.ObjectId;
   title: string;
   description: string;
   videoUrl: string;

@@ -37,7 +37,8 @@ Keep each homework independently reviewable through milestone tags/releases and 
 - [x] Add CSS keyframe telemetry HUD for FPS, vertical recoil, and sync offset.
 - [x] Add derived player-tag/tournament-stage filters with AbortController; avoid mutating source evidence.
 - [x] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
-- [ ] Capture H1 demo and code-contract deliverable.
+- [x] Record the H1 implementation contract in `docs/contracts.md`.
+- [ ] Capture an H1 demo with verified evidence clips and telemetry data.
 
 **Milestone gate:** feed, filters, telemetry display, and idempotent endorsement contract are demonstrable.
 
