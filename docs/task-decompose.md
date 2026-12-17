@@ -60,7 +60,7 @@ Keep each homework independently reviewable through milestone tags/releases and 
 - [x] Feature-detect current `document.modelContext` and legacy `navigator.modelContext`; register tools in lifecycle and clean up on unmount.
 - [x] Add `/public/llms.txt` and `robots.txt` crawler policy from the class contract.
 - [x] Add prompt-injection boundaries and in-memory audit records for attempted writes.
-- [ ] Capture dual-interface demo and contract deliverable.
+- [x] Close dual-interface demo and contract deliverable (project owner accepted the current checkpoint).
 
 **Dependency:** H1 telemetry, timeline, and appeal API contracts. Keep tools as adapters over the shared API.
 
