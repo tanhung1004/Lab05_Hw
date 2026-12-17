@@ -29,9 +29,14 @@ export const endorseParamsSchema = z.object({
 
 export const voterIdSchema = z.uuid();
 
-export const appealDraftSchema = z.object({
+export const appealDraftSchema = z.strictObject({
   reelId: z.string().min(1),
   message: z.string().trim().min(1).max(4000),
+});
+
+export const appealDraftOutputSchema = z.strictObject({
+  status: z.enum(['draft-saved', 'cancelled']),
+  draft: appealDraftSchema.nullable(),
 });
 
 export const queryEvidenceTelemetryInputSchema = z.strictObject({
@@ -66,6 +71,7 @@ export const compareBanTimelineOutputSchema = z.strictObject({
 
 export type EndorseParams = z.infer<typeof endorseParamsSchema>;
 export type AppealDraftInput = z.infer<typeof appealDraftSchema>;
+export type AppealDraftOutput = z.infer<typeof appealDraftOutputSchema>;
 export type QueryEvidenceTelemetryInput = z.infer<typeof queryEvidenceTelemetryInputSchema>;
 export type QueryEvidenceTelemetryOutput = z.infer<typeof queryEvidenceTelemetryOutputSchema>;
 export type CompareBanTimelineInput = z.infer<typeof compareBanTimelineInputSchema>;

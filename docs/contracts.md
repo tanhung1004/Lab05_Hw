@@ -52,3 +52,10 @@ The first two imperative WebMCP tools are read-only adapters over the existing c
 - Annotation: `readOnlyHint: true`.
 
 Both tools validate input and output with Zod and register through `document.modelContext` when available, falling back to the earlier `navigator.modelContext` entry point. Unsupported browsers keep the human interface usable without registering agent tools.
+
+### `draftCommunityAppeal`
+
+- Input and output are validated with strict Zod schemas before return or state change.
+- The tool treats the supplied message as untrusted text, normalizes it, strips control characters and markup, and renders it as escaped React text.
+- It calls `client.requestUserInteraction()` when the WebMCP client exposes it. Browsers without that experimental callback use a blocking confirmation dialog. Declining leaves the page state unchanged.
+- Approval saves only an in-memory draft preview. The tool does not submit an appeal or call a mutating API.

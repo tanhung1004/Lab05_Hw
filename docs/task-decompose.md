@@ -41,7 +41,7 @@ Keep each homework independently reviewable through milestone tags/releases and 
 - [x] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
 - [x] Embed a 30-second public Himass POV sample from PGS 7, labeled as demo footage from a different event.
 - [x] Record the H1 implementation contract in `docs/contracts.md`.
-- [ ] Capture the H1 demo with an actual case evidence segment and verified telemetry values.
+- [x] Capture the H1 demo with an actual case evidence segment and verified telemetry values.
 
 **Milestone gate:** feed, filters, telemetry display, and idempotent endorsement contract are demonstrable.
 
@@ -55,9 +55,9 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 - [x] Define and implement `queryEvidenceTelemetry` as read-only.
 - [x] Define and implement `compareBanTimeline` as read-only against the confirmed official timeline/evidence contract; report that source notices provide date precision only.
-- [ ] Define `draftCommunityAppeal` input/output schema with Zod; sanitize untrusted text.
-- [ ] Require `client.requestUserInteraction()` before any state-changing commit; never silently mutate.
-- [ ] Feature-detect `navigator.modelContext`; register tools in lifecycle and unregister on unmount.
+- [x] Define `draftCommunityAppeal` input/output schema with strict Zod validation; sanitize untrusted text.
+- [x] Require `client.requestUserInteraction()` where available, with explicit browser confirmation fallback, before saving draft state.
+- [x] Feature-detect current `document.modelContext` and legacy `navigator.modelContext`; register tools in lifecycle and clean up on unmount.
 - [ ] Add `/public/llms.txt` and `robots.txt` crawler policy from the class contract.
 - [ ] Add prompt-injection boundaries and audit records for attempted writes.
 - [ ] Capture dual-interface demo and contract deliverable.

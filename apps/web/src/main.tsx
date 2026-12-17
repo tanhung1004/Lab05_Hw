@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { PlayerTag, Reel } from '@appeal-hub/contracts';
-import { registerReadOnlyTools } from './webmcp/readOnlyTools.js';
+import type { AppealDraftInput, PlayerTag, Reel } from '@appeal-hub/contracts';
+import { registerCommunityAppealTool, registerReadOnlyTools } from './webmcp/readOnlyTools.js';
 import './styles.css';
 
 type PlayerFilter = PlayerTag | 'All';
@@ -32,12 +32,16 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [feedError, setFeedError] = useState('');
   const [actionError, setActionError] = useState('');
+  const [appealDraft, setAppealDraft] = useState<AppealDraftInput | null>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef(new Map<string, HTMLVideoElement>());
 
   useEffect(() => {
     const controller = new AbortController();
-    void registerReadOnlyTools(controller.signal).catch(() => {
+    void Promise.all([
+      registerReadOnlyTools(controller.signal),
+      registerCommunityAppealTool(controller.signal, setAppealDraft),
+    ]).catch(() => {
       // A browser without the experimental WebMCP API keeps the human UI fully usable.
     });
     return () => controller.abort();
@@ -162,6 +166,18 @@ function App() {
           </label>
         </div>
       </header>
+
+      {appealDraft && (
+        <aside className="appeal-draft-card" aria-label="Saved community appeal draft" aria-live="polite">
+          <div className="appeal-draft-heading">
+            <strong>Appeal draft saved</strong>
+            <button type="button" aria-label="Discard appeal draft" onClick={() => setAppealDraft(null)}>Discard</button>
+          </div>
+          <p><span>Reel:</span> {appealDraft.reelId}</p>
+          <p>{appealDraft.message}</p>
+          <small>Draft only · not submitted · user-provided text</small>
+        </aside>
+      )}
 
       <div className="feed" id="top" ref={feedRef} aria-label="Evidence reels">
         {loading && <div className="feed-state" role="status">Loading evidence…</div>}

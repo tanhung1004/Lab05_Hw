@@ -94,6 +94,12 @@ button:focus-visible, select:focus-visible, a:focus-visible, video:focus-visible
 .source-footer .context-note { margin-top: 12px; }
 .source-footer a { margin-top: 10px; color: var(--cyan); font-size: .84rem; }
 .error-toast { position: fixed; z-index: 10; right: 18px; bottom: 18px; max-width: min(460px, calc(100vw - 36px)); color: #ffd7df; font-size: .9rem; }
+.appeal-draft-card { position: fixed; z-index: 6; top: 92px; right: clamp(18px, 5vw, 76px); width: min(460px, calc(100vw - 36px)); padding: 16px; border: 1px solid rgba(53, 223, 168, .42); border-radius: 16px; color: #edf6ff; background: rgba(9, 17, 27, .96); box-shadow: 0 14px 44px rgba(0, 0, 0, .38); }
+.appeal-draft-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--mint); }
+.appeal-draft-heading button { min-height: 36px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 9px; color: #eef5ff; background: #172235; cursor: pointer; }
+.appeal-draft-card p { margin: 10px 0 0; color: #d5deec; line-height: 1.5; overflow-wrap: anywhere; }
+.appeal-draft-card p span, .appeal-draft-card small { color: var(--muted); }
+.appeal-draft-card small { display: block; margin-top: 12px; }
 @keyframes telemetry-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 @media (max-width: 720px) {
