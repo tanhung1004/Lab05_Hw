@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { AppealDraftInput, PlayerTag, Reel } from '@appeal-hub/contracts';
+import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import type { User } from 'firebase/auth';
+import { firebaseAuth, firebaseConfigured, googleProvider } from './firebase.js';
 import { registerCommunityAppealTool, registerReadOnlyTools } from './webmcp/readOnlyTools.js';
 import './styles.css';
 
@@ -35,8 +38,29 @@ function App() {
   const [actionError, setActionError] = useState('');
   const [appealDraft, setAppealDraft] = useState<AppealDraftInput | null>(null);
   const [appealAudit, setAppealAudit] = useState<AppealAuditEvent[]>([]);
+  const [user, setUser] = useState<User | null>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef(new Map<string, HTMLVideoElement>());
+
+  useEffect(() => {
+    if (!firebaseAuth) return;
+    return onAuthStateChanged(firebaseAuth, setUser);
+  }, []);
+
+  async function handleGoogleSignIn() {
+    if (!firebaseAuth) return;
+    setActionError('');
+    try {
+      const credential = await signInWithPopup(firebaseAuth, googleProvider);
+      const token = await credential.user.getIdToken();
+      const response = await fetch('/api/v3/auth/session', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error('Google sign-in succeeded, but API token verification failed. Check Firebase server configuration.');
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Google sign-in failed.');
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -168,6 +192,16 @@ function App() {
               {availableStages.map((stage) => <option key={stage} value={stage}>{stage}</option>)}
             </select>
           </label>
+          {user ? (
+            <div className="auth-control">
+              <span className="auth-user">{user.displayName ?? user.email}</span>
+              <button className="auth-button" type="button" onClick={() => firebaseAuth && void signOut(firebaseAuth)}>Sign out</button>
+            </div>
+          ) : (
+            <button className="auth-button" type="button" disabled={!firebaseConfigured || !firebaseAuth} onClick={() => void handleGoogleSignIn()}>
+              {firebaseConfigured ? 'Sign in with Google' : 'Firebase setup required'}
+            </button>
+          )}
         </div>
       </header>
 

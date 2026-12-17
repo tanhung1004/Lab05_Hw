@@ -5,6 +5,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   WEB_ORIGIN: z.url().default('http://localhost:5173'),
+  FIREBASE_PROJECT_ID: z.string().min(1).optional(),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

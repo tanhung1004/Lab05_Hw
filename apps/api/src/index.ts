@@ -3,6 +3,7 @@ import express from 'express';
 import { config } from './config.js';
 import { connectDatabase, disconnectDatabase } from './db/connect.js';
 import { errorHandler, notFound } from './middleware/errors.js';
+import { requireFirebaseUser } from './middleware/firebaseAuth.js';
 import { reelsRouter } from './routes/reels.js';
 
 const app = express();
@@ -14,6 +15,9 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'appeal-hub-api' });
 });
 app.use('/api/v2/reels', reelsRouter);
+app.get('/api/v3/auth/session', requireFirebaseUser, (_req, res) => {
+  res.json({ uid: res.locals.auth.uid, email: res.locals.auth.email ?? null });
+});
 
 app.use(notFound);
 app.use(errorHandler);

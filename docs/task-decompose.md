@@ -68,13 +68,19 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 ### H3 — Authenticated realtime appeal hub
 
-- [ ] Add Firebase client sign-in and API token verification middleware; invalid/missing token returns 401.
+**Major parts:**
+
+1. Firebase authentication: Google sign-in in the web app, Bearer ID-token verification in Express, and credential-free environment setup.
+2. Room messaging and realtime: shared `RoomMessage` contract/model, room-scoped APIs and MongoDB Change Streams, then Pusher delivery.
+3. Human chat experience and release: isolated Community Appeal/Tactical rooms, responsive accessible drawer, single-WebSocket lifecycle, deploy, and failure audit.
+
+- [x] Add Firebase client sign-in and API token verification middleware; invalid/missing token returns 401.
 - [ ] Implement the Community Appeal Hub and tactical room with explicit room scoping.
 - [ ] Persist messages and scope MongoDB Change Streams to relevant room events.
 - [ ] Build a leak-free Pusher subscription hook; meet the stated single-WebSocket behavior across 20+ messages.
 - [ ] Implement responsive drawer/container-query behavior and accessible expanded state.
 - [ ] Meet touch target and contrast criteria; document Lighthouse accessibility result.
-- [ ] Add environment example and confirm `.env` is ignored; never commit credentials.
+- [x] Add environment example and confirm `.env` is ignored; never commit credentials.
 - [ ] Deploy, record live URL/repo, and complete `AI_FAILURE_AUDIT.md` with observed failures.
 
 **Dependency:** shared API/data foundation. Reuse H1/H2 appeal and evidence concepts; chat is an added capability.

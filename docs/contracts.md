@@ -1,5 +1,12 @@
 # Current H1 API contract
 
+## H3 Firebase authentication checkpoint
+
+- The web client uses Firebase Web SDK Google popup sign-in, configured by the `VITE_FIREBASE_*` variables in `apps/web/.env.example`.
+- `GET /api/v3/auth/session` requires `Authorization: Bearer <Firebase ID token>`. The Express 5 API verifies the token with Firebase Admin SDK and returns the authenticated `uid` and optional email.
+- Missing/invalid/expired tokens return HTTP 401. If `FIREBASE_PROJECT_ID` is absent, the API returns HTTP 503 for this protected route. Admin credentials use Application Default Credentials locally and a deployment service identity; no service-account key belongs in the repository.
+- This endpoint is an authentication proof/checkpoint. Room membership and message authorization will be specified with the H3 room API in the next checkpoint.
+
 This is the implementation contract based on the three assignment screenshots. The course reference in Part 2, Slide 30 may add constraints; reconcile that slide before treating these shapes as final.
 
 ## Read the evidence feed
