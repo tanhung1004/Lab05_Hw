@@ -3,6 +3,7 @@ import express from 'express';
 import { config } from './config.js';
 import { connectDatabase, disconnectDatabase } from './db/connect.js';
 import { errorHandler, notFound } from './middleware/errors.js';
+import { reelsRouter } from './routes/reels.js';
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.use(express.json({ limit: '32kb' }));
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'appeal-hub-api' });
 });
+app.use('/api/v2/reels', reelsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

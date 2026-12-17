@@ -29,14 +29,14 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 ### H1 — Evidence reels and telemetry
 
-- [ ] Create Reel schema and evidence/telemetry API contract.
-- [ ] Create AppealSignature with compound unique index `{ reelId, voterHash }`.
-- [ ] Implement `PATCH /api/v2/reels/:id/endorse` with atomic `$inc`; map duplicate-key `E11000` to HTTP 409.
-- [ ] Build 100dvh vertical scroll-snap feed and active-video selection with IntersectionObserver.
-- [ ] Guard rejected `video.play()` promises and clean up observers/listeners.
-- [ ] Add CSS keyframe telemetry HUD for FPS, vertical recoil, and sync offset.
-- [ ] Add derived player-tag/tournament-stage filters with AbortController; avoid mutating source evidence.
-- [ ] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
+- [x] Create Reel schema and evidence/telemetry API contract.
+- [x] Create AppealSignature with compound unique index `{ reelId, voterHash }`.
+- [x] Implement `PATCH /api/v2/reels/:id/endorse` with atomic `$inc`; map duplicate-key `E11000` to HTTP 409.
+- [x] Build 100dvh vertical scroll-snap feed and active-video selection with IntersectionObserver.
+- [x] Guard rejected `video.play()` promises and clean up observers/listeners.
+- [x] Add CSS keyframe telemetry HUD for FPS, vertical recoil, and sync offset.
+- [x] Add derived player-tag/tournament-stage filters with AbortController; avoid mutating source evidence.
+- [x] Add semantic buttons, `aria-pressed`, stable React keys, keyboard support, and responsive states.
 - [ ] Capture H1 demo and code-contract deliverable.
 
 **Milestone gate:** feed, filters, telemetry display, and idempotent endorsement contract are demonstrable.

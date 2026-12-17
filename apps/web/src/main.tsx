@@ -1,20 +1,225 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import type { PlayerTag, Reel } from '@appeal-hub/contracts';
 import './styles.css';
 
+type PlayerFilter = PlayerTag | 'All';
+type ReelResponse = { reels: Reel[] };
+
+const voterFallbackId = crypto.randomUUID();
+
+function getVoterId(): string {
+  try {
+    const storedId = window.localStorage.getItem('appeal-hub-voter-id');
+    if (storedId) return storedId;
+    const newId = crypto.randomUUID();
+    window.localStorage.setItem('appeal-hub-voter-id', newId);
+    return newId;
+  } catch {
+    return voterFallbackId;
+  }
+}
+
 function App() {
+  const [playerFilter, setPlayerFilter] = useState<PlayerFilter>('All');
+  const [stageFilter, setStageFilter] = useState('All');
+  const [availableStages, setAvailableStages] = useState<string[]>([]);
+  const [reels, setReels] = useState<Reel[]>([]);
+  const [activeReelId, setActiveReelId] = useState<string | null>(null);
+  const [endorsedIds, setEndorsedIds] = useState<Set<string>>(() => new Set());
+  const [busyReelId, setBusyReelId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [feedError, setFeedError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const feedRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef(new Map<string, HTMLVideoElement>());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const params = new URLSearchParams();
+    if (playerFilter !== 'All') params.set('playerTag', playerFilter);
+    if (stageFilter !== 'All') params.set('tournamentStage', stageFilter);
+
+    setLoading(true);
+    setFeedError('');
+    fetch(`/api/v2/reels${params.size ? `?${params.toString()}` : ''}`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('The evidence feed could not be loaded.');
+        return (await response.json()) as ReelResponse;
+      })
+      .then((data) => {
+        setReels(data.reels);
+        if (playerFilter === 'All' && stageFilter === 'All') {
+          setAvailableStages([...new Set(data.reels.map((reel) => reel.tournamentStage))].sort());
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        setFeedError(error instanceof Error ? error.message : 'Something went wrong loading the feed.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [playerFilter, stageFilter]);
+
+  useEffect(() => {
+    const feed = feedRef.current;
+    if (!feed || reels.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const mostVisible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+        const id = mostVisible?.target.getAttribute('data-reel-id');
+        if (id) setActiveReelId(id);
+      },
+      { root: feed, threshold: [0.35, 0.6, 0.85] },
+    );
+
+    feed.querySelectorAll<HTMLElement>('[data-reel-id]').forEach((reel) => observer.observe(reel));
+    return () => observer.disconnect();
+  }, [reels]);
+
+  useEffect(() => {
+    videoRefs.current.forEach((video, reelId) => {
+      if (reelId === activeReelId) {
+        void video.play().catch(() => {
+          // Autoplay can be blocked by browser policy; native controls remain available.
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, [activeReelId, reels]);
+
+  async function endorse(reelId: string) {
+    if (endorsedIds.has(reelId)) return;
+    setActionError('');
+    setBusyReelId(reelId);
+    try {
+      const response = await fetch(`/api/v2/reels/${reelId}/endorse`, {
+        method: 'PATCH',
+        headers: { 'x-voter-id': getVoterId() },
+      });
+      if (response.status === 409) {
+        setEndorsedIds((current) => new Set(current).add(reelId));
+        return;
+      }
+      if (!response.ok) throw new Error('Your endorsement could not be saved. Please try again.');
+      const result = (await response.json()) as { endorseCount: number };
+      setReels((current) => current.map((reel) =>
+        reel.id === reelId ? { ...reel, endorseCount: result.endorseCount } : reel,
+      ));
+      setEndorsedIds((current) => new Set(current).add(reelId));
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Your endorsement could not be saved.');
+    } finally {
+      setBusyReelId(null);
+    }
+  }
+
   return (
-    <main className="shell">
-      <p className="eyebrow">COMMUNITY APPEAL HUB · S3T LAB 5</p>
-      <h1>Evidence, context, and community review.</h1>
-      <p className="intro">
-        Starter workspace is ready. The first milestone is the vertical evidence feed and its shared API contract.
-      </p>
-      <section className="status" aria-labelledby="status-title">
-        <h2 id="status-title">Workspace status</h2>
-        <p>Web client scaffold is running. API health check:</p>
-        <a href="/api/health">Open API health endpoint</a>
-      </section>
+    <main className="app-shell">
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="Community Appeal Hub home">
+          <span className="brand-mark" aria-hidden="true">CA</span>
+          <span><strong>Community Appeal</strong><small>Evidence reels</small></span>
+        </a>
+        <div className="filters" role="group" aria-label="Filter evidence reels">
+          <div className="tag-filter" aria-label="Filter by player">
+            {(['All', 'Himass', 'TanVuu'] as const).map((tag) => (
+              <button
+                className="filter-button"
+                type="button"
+                key={tag}
+                aria-pressed={playerFilter === tag}
+                onClick={() => setPlayerFilter(tag)}
+              >
+                {tag === 'All' ? 'All players' : tag}
+              </button>
+            ))}
+          </div>
+          <label className="stage-select">
+            <span className="sr-only">Tournament stage</span>
+            <select value={stageFilter} onChange={(event) => setStageFilter(event.target.value)}>
+              <option value="All">All stages</option>
+              {availableStages.map((stage) => <option key={stage} value={stage}>{stage}</option>)}
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div className="feed" id="top" ref={feedRef} aria-label="Evidence reels">
+        {loading && <div className="feed-state" role="status">Loading evidence…</div>}
+        {!loading && feedError && <div className="feed-state" role="alert">{feedError}</div>}
+        {!loading && !feedError && reels.length === 0 && (
+          <div className="feed-state empty-state">
+            <span className="empty-icon" aria-hidden="true">◉</span>
+            <h1>No evidence clips yet</h1>
+            <p>Verified clips will appear here when they are added to the evidence archive.</p>
+          </div>
+        )}
+        {!loading && !feedError && reels.map((reel) => (
+          <article className="reel" key={reel.id} data-reel-id={reel.id}>
+            <video
+              className="reel-video"
+              ref={(node) => {
+                if (node) videoRefs.current.set(reel.id, node);
+                else videoRefs.current.delete(reel.id);
+              }}
+              src={reel.videoUrl}
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              aria-label={`Evidence clip: ${reel.title}`}
+            />
+            <div className="reel-shade" aria-hidden="true" />
+            <div className="reel-copy">
+              <div className="reel-tags">
+                {reel.playerTags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                <span className="tag tag-stage">{reel.tournamentStage}</span>
+              </div>
+              <h1>{reel.title}</h1>
+              <p>{reel.description}</p>
+              <div className="telemetry" aria-label={`Telemetry for ${reel.title}`}>
+                <span className="live-dot" aria-hidden="true" />
+                <div className="telemetry-track" aria-hidden="true">
+                  <span>FRAME TELEMETRY · VERIFIED CLIP · SYNC CHECK · </span>
+                  <span>FRAME TELEMETRY · VERIFIED CLIP · SYNC CHECK · </span>
+                </div>
+                <dl className="telemetry-values">
+                  <div><dt>FPS</dt><dd>{reel.telemetry.fps}</dd></div>
+                  <div><dt>VERT. RECOIL</dt><dd>{reel.telemetry.verticalRecoilDeg.toFixed(1)}°</dd></div>
+                  <div><dt>SYNC OFFSET</dt><dd>{reel.telemetry.syncOffsetMs} ms</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div className="reel-actions">
+              <button
+                className="endorse-button"
+                type="button"
+                aria-pressed={endorsedIds.has(reel.id)}
+                aria-label={`${endorsedIds.has(reel.id) ? 'Endorsed' : 'Endorse'} ${reel.title}; ${reel.endorseCount} endorsements`}
+                disabled={busyReelId === reel.id || endorsedIds.has(reel.id)}
+                onClick={() => void endorse(reel.id)}
+              >
+                <span aria-hidden="true">{endorsedIds.has(reel.id) ? '♥' : '♡'}</span>
+                <strong>{reel.endorseCount}</strong>
+                <small>Endorse</small>
+              </button>
+              <span className="active-indicator" aria-hidden="true">{activeReelId === reel.id ? '●' : '○'}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="error-toast" role="status" aria-live="polite">{actionError}</div>
     </main>
   );
 }

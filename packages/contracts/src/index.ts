@@ -1,8 +1,33 @@
 import { z } from 'zod';
 
-export const endorseParamsSchema = z.object({
-  reelId: z.string().min(1),
+export const playerTagSchema = z.enum(['Himass', 'TanVuu']);
+export type PlayerTag = z.infer<typeof playerTagSchema>;
+
+export const reelQuerySchema = z.object({
+  playerTag: playerTagSchema.optional(),
+  tournamentStage: z.string().trim().min(1).max(80).optional(),
 });
+
+export const reelSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string(),
+  videoUrl: z.url(),
+  playerTags: z.array(playerTagSchema),
+  tournamentStage: z.string().min(1),
+  telemetry: z.object({
+    fps: z.number().nonnegative(),
+    verticalRecoilDeg: z.number(),
+    syncOffsetMs: z.number(),
+  }),
+  endorseCount: z.number().int().nonnegative(),
+});
+
+export const endorseParamsSchema = z.object({
+  reelId: z.string().regex(/^[a-f\d]{24}$/i, 'reelId must be a MongoDB ObjectId'),
+});
+
+export const voterIdSchema = z.uuid();
 
 export const appealDraftSchema = z.object({
   reelId: z.string().min(1),
@@ -11,3 +36,5 @@ export const appealDraftSchema = z.object({
 
 export type EndorseParams = z.infer<typeof endorseParamsSchema>;
 export type AppealDraftInput = z.infer<typeof appealDraftSchema>;
+export type Reel = z.infer<typeof reelSchema>;
+export type ReelQuery = z.infer<typeof reelQuerySchema>;
