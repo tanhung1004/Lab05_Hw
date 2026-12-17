@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { PlayerTag, Reel } from '@appeal-hub/contracts';
+import { registerReadOnlyTools } from './webmcp/readOnlyTools.js';
 import './styles.css';
 
 type PlayerFilter = PlayerTag | 'All';
@@ -33,6 +34,14 @@ function App() {
   const [actionError, setActionError] = useState('');
   const feedRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef(new Map<string, HTMLVideoElement>());
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void registerReadOnlyTools(controller.signal).catch(() => {
+      // A browser without the experimental WebMCP API keeps the human UI fully usable.
+    });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();

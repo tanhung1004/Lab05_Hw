@@ -32,3 +32,23 @@ The signature is inserted before an atomic `$inc` of `Reel.endorseCount`. This f
 - The screenshots specify Himass/TanVuu player tags, but do not enumerate tournament stage labels.
 - The screenshots do not specify the anonymous voter identity mechanism; this starter uses a browser-generated UUID until the slide contract says otherwise.
 - No official clip URLs or ban-log data were included in the images, so no seed evidence is created.
+
+## H2 WebMCP read-only tools
+
+The first two imperative WebMCP tools are read-only adapters over the existing contracts and source-backed case timeline.
+
+### `queryEvidenceTelemetry`
+
+- Input: optional `playerTag` and `tournamentStage`, validated with `queryEvidenceTelemetryInputSchema`.
+- Source: `GET /api/v2/reels`; each returned record is validated with `reelSchema` before it reaches the agent.
+- Output: `{ reels, source, evidenceStatus }`. An empty API result stays empty; the tool does not generate sample telemetry.
+- Annotation: `readOnlyHint: true`.
+
+### `compareBanTimeline`
+
+- Input: optional ISO timestamps supplied by the caller: `clipTimestampUtc` and `suppliedBanTimestampUtc`.
+- Output: the three dated official case milestones plus an optional arithmetic delta and nearest-frame count at 60 fps.
+- Source boundary: the notices linked in `docs/case-timeline.md` publish dates but no exact ban-log time or per-frame telemetry. Caller-supplied timestamps are always marked unverified; the calculation is not presented as an official-log comparison or case finding.
+- Annotation: `readOnlyHint: true`.
+
+Both tools validate input and output with Zod and register through `document.modelContext` when available, falling back to the earlier `navigator.modelContext` entry point. Unsupported browsers keep the human interface usable without registering agent tools.

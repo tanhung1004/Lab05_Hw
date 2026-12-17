@@ -34,7 +34,41 @@ export const appealDraftSchema = z.object({
   message: z.string().trim().min(1).max(4000),
 });
 
+export const queryEvidenceTelemetryInputSchema = z.strictObject({
+  playerTag: playerTagSchema.optional(),
+  tournamentStage: z.string().trim().min(1).max(80).optional(),
+});
+
+export const queryEvidenceTelemetryOutputSchema = z.strictObject({
+  reels: z.array(reelSchema),
+  source: z.literal('appeal-hub-reel-api'),
+  evidenceStatus: z.enum(['records-found', 'no-records']),
+});
+
+export const compareBanTimelineInputSchema = z.strictObject({
+  clipTimestampUtc: z.iso.datetime({ offset: true }).optional(),
+  suppliedBanTimestampUtc: z.iso.datetime({ offset: true }).optional(),
+});
+
+export const compareBanTimelineOutputSchema = z.strictObject({
+  milestones: z.array(z.strictObject({
+    date: z.iso.date(),
+    summary: z.string(),
+    sourceUrl: z.url(),
+  })),
+  timestampComparison: z.strictObject({
+    deltaMs: z.number(),
+    nearestFramesAt60Fps: z.number(),
+    suppliedTimesVerified: z.literal(false),
+  }).nullable(),
+  sourcePrecision: z.literal('official notices publish dates, not exact ban-log timestamps'),
+});
+
 export type EndorseParams = z.infer<typeof endorseParamsSchema>;
 export type AppealDraftInput = z.infer<typeof appealDraftSchema>;
+export type QueryEvidenceTelemetryInput = z.infer<typeof queryEvidenceTelemetryInputSchema>;
+export type QueryEvidenceTelemetryOutput = z.infer<typeof queryEvidenceTelemetryOutputSchema>;
+export type CompareBanTimelineInput = z.infer<typeof compareBanTimelineInputSchema>;
+export type CompareBanTimelineOutput = z.infer<typeof compareBanTimelineOutputSchema>;
 export type Reel = z.infer<typeof reelSchema>;
 export type ReelQuery = z.infer<typeof reelQuerySchema>;

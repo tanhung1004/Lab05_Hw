@@ -47,8 +47,14 @@ Keep each homework independently reviewable through milestone tags/releases and 
 
 ### H2 — WebMCP evidence and chat copilot
 
-- [ ] Define and implement `queryEvidenceTelemetry` as read-only.
-- [ ] Define and implement `compareBanTimeline` as read-only against the confirmed official timeline/evidence contract.
+**Major parts:**
+
+1. Read-only evidence tools: telemetry lookup and ban-timeline comparison.
+2. Appeal drafting: strict Zod input/output validation, untrusted-text boundaries, and explicit user consent before any write.
+3. WebMCP lifecycle and delivery: browser API feature detection, cleanup, crawler policy, and a dual-interface demo/audit.
+
+- [x] Define and implement `queryEvidenceTelemetry` as read-only.
+- [x] Define and implement `compareBanTimeline` as read-only against the confirmed official timeline/evidence contract; report that source notices provide date precision only.
 - [ ] Define `draftCommunityAppeal` input/output schema with Zod; sanitize untrusted text.
 - [ ] Require `client.requestUserInteraction()` before any state-changing commit; never silently mutate.
 - [ ] Feature-detect `navigator.modelContext`; register tools in lifecycle and unregister on unmount.
