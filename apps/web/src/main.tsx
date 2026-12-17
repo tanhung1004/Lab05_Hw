@@ -4,6 +4,7 @@ import type { AppealDraftInput, PlayerTag, Reel } from '@appeal-hub/contracts';
 import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import type { User } from 'firebase/auth';
 import { firebaseAuth, firebaseConfigured, googleProvider } from './firebase.js';
+import { ChatDrawer } from './chat/ChatDrawer.js';
 import { registerCommunityAppealTool, registerReadOnlyTools } from './webmcp/readOnlyTools.js';
 import './styles.css';
 
@@ -39,6 +40,7 @@ function App() {
   const [appealDraft, setAppealDraft] = useState<AppealDraftInput | null>(null);
   const [appealAudit, setAppealAudit] = useState<AppealAuditEvent[]>([]);
   const [user, setUser] = useState<User | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
   const feedRef = useRef<HTMLDivElement>(null);
   const videoRefs = useRef(new Map<string, HTMLVideoElement>());
 
@@ -204,6 +206,11 @@ function App() {
           )}
         </div>
       </header>
+
+      <button className="chat-launcher" type="button" aria-expanded={chatOpen} aria-controls="community-chat" onClick={() => setChatOpen((open) => !open)}>
+        {chatOpen ? 'Close chat' : 'Open community chat'}
+      </button>
+      {chatOpen && <div id="community-chat"><ChatDrawer user={user} onSignIn={() => void handleGoogleSignIn()} onClose={() => setChatOpen(false)} /></div>}
 
       {appealDraft && (
         <aside className="appeal-draft-card" aria-label="Saved community appeal draft" aria-live="polite">

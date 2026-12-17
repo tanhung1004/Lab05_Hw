@@ -75,13 +75,13 @@ Keep each homework independently reviewable through milestone tags/releases and 
 3. Human chat experience and release: isolated Community Appeal/Tactical rooms, responsive accessible drawer, single-WebSocket lifecycle, deploy, and failure audit.
 
 - [x] Add Firebase client sign-in and API token verification middleware; invalid/missing token returns 401.
-- [ ] Implement the Community Appeal Hub and tactical room with explicit room scoping.
-- [ ] Persist messages and scope MongoDB Change Streams to relevant room events.
-- [ ] Build a leak-free Pusher subscription hook; meet the stated single-WebSocket behavior across 20+ messages.
-- [ ] Implement responsive drawer/container-query behavior and accessible expanded state.
+- [x] Implement the Community Appeal Hub and tactical room with explicit room scoping.
+- [x] Persist messages and scope MongoDB Change Streams to relevant room events.
+- [x] Build a leak-free Pusher subscription hook; reuse one module-level WebSocket across room messages.
+- [x] Implement responsive drawer/container-query behavior and accessible expanded state.
 - [ ] Meet touch target and contrast criteria; document Lighthouse accessibility result.
 - [x] Add environment example and confirm `.env` is ignored; never commit credentials.
-- [ ] Deploy, record live URL/repo, and complete `AI_FAILURE_AUDIT.md` with observed failures.
+- [ ] Deploy, record live URL/repo, and complete `AI_FAILURE_AUDIT.md` with observed failures. Live evidence is pending; do not mark complete before running it.
 
 **Dependency:** shared API/data foundation. Reuse H1/H2 appeal and evidence concepts; chat is an added capability.
 

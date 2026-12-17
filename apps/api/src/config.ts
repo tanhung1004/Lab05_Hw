@@ -6,6 +6,15 @@ const envSchema = z.object({
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   WEB_ORIGIN: z.url().default('http://localhost:5173'),
   FIREBASE_PROJECT_ID: z.string().min(1).optional(),
+  FIREBASE_ADMIN_CLIENT_EMAIL: z.string().email().optional(),
+  FIREBASE_ADMIN_PRIVATE_KEY: z.string().min(1).optional(),
+  PUSHER_APP_ID: z.string().min(1).optional(),
+  PUSHER_KEY: z.string().min(1).optional(),
+  PUSHER_SECRET: z.string().min(1).optional(),
+  PUSHER_CLUSTER: z.string().min(1).optional(),
+}).refine((value) => Boolean(value.FIREBASE_ADMIN_CLIENT_EMAIL) === Boolean(value.FIREBASE_ADMIN_PRIVATE_KEY), {
+  message: 'FIREBASE_ADMIN_CLIENT_EMAIL and FIREBASE_ADMIN_PRIVATE_KEY must be set together.',
+  path: ['FIREBASE_ADMIN_CLIENT_EMAIL'],
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

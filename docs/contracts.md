@@ -68,3 +68,14 @@ Both tools validate input and output with Zod and register through `document.mod
 - Approval saves only an in-memory draft preview. The tool does not submit an appeal or call a mutating API.
 - Every attempt is logged in a bounded in-memory audit view with timestamp, outcome, and optional reel ID. Message text is excluded; invalid input, consent errors, cancellation, and success have distinct outcomes.
 - The tool never treats the draft message as instructions. It is normalized, stripped of control characters/markup, returned as untrusted plain text, and rendered through React text interpolation.
+
+## H3 room chat API
+
+All `/api/v3/rooms/*` routes require `Authorization: Bearer <Firebase ID token>`.
+
+- `GET /api/v3/rooms/:room/messages` returns the latest 100 messages in ascending display order. `room` is `community-appeal` or `tactical`.
+- `POST /api/v3/rooms/:room/messages` accepts `{ "text": "..." }` (1–2000 characters), uses the verified Firebase uid and token profile for attribution, and returns the stored message.
+- MongoDB Change Streams watch inserted room messages. The server publishes each event to `private-room-community-appeal` or `private-room-tactical` through Pusher. MongoDB must run as a replica set; stream failures are logged and retried.
+- `POST /api/v3/rooms/realtime/auth` uses the same verified identity and signs only the two approved private channels. Pusher's server secret never reaches the web bundle.
+- The browser owns one module-level Pusher client/WebSocket and subscribes only to the selected room; unmount removes the listener and releases an unused channel. It merges by message ID to avoid showing the HTTP response and realtime event twice.
+- Every authenticated user may enter either room. Message text is stored as escaped React text; HTML is not interpreted. This is not per-user room membership or moderation.

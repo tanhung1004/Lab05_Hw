@@ -3,6 +3,21 @@ import { z } from 'zod';
 export const playerTagSchema = z.enum(['Himass', 'TanVuu']);
 export type PlayerTag = z.infer<typeof playerTagSchema>;
 
+export const chatRoomSchema = z.enum(['community-appeal', 'tactical']);
+export const roomMessageInputSchema = z.strictObject({
+  text: z.string().trim().min(1).max(2000),
+});
+export const roomMessageSchema = z.strictObject({
+  id: z.string().min(1),
+  room: chatRoomSchema,
+  uid: z.string().min(1),
+  displayName: z.string().min(1).max(120),
+  text: z.string().min(1).max(2000),
+  createdAt: z.iso.datetime(),
+});
+export type ChatRoom = z.infer<typeof chatRoomSchema>;
+export type RoomMessage = z.infer<typeof roomMessageSchema>;
+
 export const reelQuerySchema = z.object({
   playerTag: playerTagSchema.optional(),
   tournamentStage: z.string().trim().min(1).max(80).optional(),

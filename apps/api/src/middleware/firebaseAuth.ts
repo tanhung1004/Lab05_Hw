@@ -1,17 +1,21 @@
 import type { NextFunction, Request, Response } from 'express';
-import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app';
+import { applicationDefault, cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { config } from '../config.js';
 
-type AuthenticatedUser = { uid: string; email?: string };
+type AuthenticatedUser = { uid: string; email?: string; name?: string };
 
 function getFirebaseAuth() {
   if (!config.FIREBASE_PROJECT_ID) return null;
-  const app = getApps().find((candidate) => candidate.name === 'appeal-hub-auth')
-    ?? initializeApp({
-      credential: applicationDefault(),
+  const credential = config.FIREBASE_ADMIN_CLIENT_EMAIL && config.FIREBASE_ADMIN_PRIVATE_KEY
+    ? cert({
       projectId: config.FIREBASE_PROJECT_ID,
-    }, 'appeal-hub-auth');
+      clientEmail: config.FIREBASE_ADMIN_CLIENT_EMAIL,
+      privateKey: config.FIREBASE_ADMIN_PRIVATE_KEY.replace(/\\n/g, '\n'),
+    })
+    : applicationDefault();
+  const app = getApps().find((candidate) => candidate.name === 'appeal-hub-auth')
+    ?? initializeApp({ credential, projectId: config.FIREBASE_PROJECT_ID }, 'appeal-hub-auth');
   return getAuth(app);
 }
 
@@ -32,6 +36,7 @@ export async function requireFirebaseUser(req: Request, res: Response, next: Nex
     const decoded = await auth.verifyIdToken(match[1]);
     const user: AuthenticatedUser = { uid: decoded.uid };
     if (decoded.email) user.email = decoded.email;
+    if (decoded.name) user.name = decoded.name;
     res.locals.auth = user;
     next();
   } catch {

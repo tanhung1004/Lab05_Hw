@@ -15,14 +15,20 @@ Install Node.js 20+ and have a MongoDB URI ready (local MongoDB or hosted). In P
 
 ```powershell
 Copy-Item apps/api/.env.example apps/api/.env
-# Edit apps/api/.env and set MONGODB_URI to your local or hosted MongoDB URI.
+Copy-Item apps/web/.env.example apps/web/.env
+# Fill Firebase and Pusher settings in the matching ignored .env files.
+# For Change Streams, use MongoDB Atlas or a local replica set.
 npm.cmd install
 npm.cmd run dev
 ```
 
 Open the Vite URL printed in the terminal. API health endpoint: `http://localhost:4000/api/health`. The API validates `PORT`, `MONGODB_URI`, and `WEB_ORIGIN` at startup and reports missing/invalid settings without printing secret values.
 
-Firebase and Pusher are optional in this starter. Add their credentials only to the local ignored `.env`; never commit secrets.
+Firebase and Pusher credentials stay in the ignored `.env` files; never commit secrets. The web `.env` contains only Firebase client settings and Pusher's public key/cluster. The API `.env` contains Admin and Pusher secrets.
+
+## Deploy
+
+`render.yaml` describes a single Render web service that builds the React client and serves it from the Express API. Create the service from this repository, then enter the listed MongoDB, Firebase, and Pusher environment values in Render. MongoDB must be a replica set for Change Streams. Firebase Authentication must have Google enabled and the deployed domain allowlisted. Pusher must use the same app/key/cluster on both sides. The health check does not establish that those external services are configured; use `docs/task-decompose.md` and `AI_FAILURE_AUDIT.md` for the live acceptance record.
 
 ## Assignment progression
 
