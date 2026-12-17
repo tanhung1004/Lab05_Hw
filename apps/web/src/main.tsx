@@ -167,9 +167,23 @@ function App() {
             </div>
             <div className="empty-state-copy">
               <p className="case-kicker">CASE FILE · PUBG ASIA STARS 2026</p>
-              <h1>Verified match reels are being prepared.</h1>
-              <p>Gameplay clips and telemetry will appear here once verified source footage is added to the archive.</p>
-              <span className="context-note">This news thumbnail is case context only, not evidence footage.</span>
+              <h1>Himass POV · Day 1 source</h1>
+              <p>This is the publicly indexed full player POV archive. It has not been clipped or linked to frame-level telemetry in our reel database.</p>
+              <div className="source-video">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/rqk9lwhmSm0?rel=0"
+                  title="Himass player POV at PUBG Asia Stars 2026, Day 1"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <div className="source-footer">
+                <span className="context-note">POV source only · telemetry not published with the clip</span>
+                <a href="https://www.youtube.com/watch?v=rqk9lwhmSm0" target="_blank" rel="noreferrer">Open original on YouTube ↗</a>
+              </div>
+              <span className="context-note">The news thumbnail above is case context only, not match evidence.</span>
             </div>
           </div>
         )}
